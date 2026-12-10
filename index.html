@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAW ÉDITION — Turn Your Dog or Cat Into a Real Magazine Cover</title>
+  <meta name="description" content="Bespoke editorial pet portraits & luxury prints. Upload any phone photo, preview your pet live on a Vogue-style cover, and order framed art, canvas, heavyweight hoodies, or instant 4K files." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <strong>Launch Edition:</strong> Free digital proof before printing • Fast local US/EU/UK fulfillment (3–5 days) • Instant 4K Digital from $19
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo" aria-label="PAW EDITION Home">
+        <span class="brand-logo-main">PAW ÉDITION</span>
+        <span class="brand-logo-sub">Bespoke Editorial Pet Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#studio">Live Studio</a>
+        <a href="#styles">Styles</a>
+        <a href="#pricing">Formats &amp; Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#studio" class="btn btn-primary btn-sm">Create Cover</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ The Viral Pet Gift of 2026–2027</span>
+          <h1 class="hero-title serif">
+            Turn your dog or cat into a <em>real magazine cover.</em>
+          </h1>
+          <p class="hero-subtitle">
+            Upload any everyday phone snapshot, preview your custom edition live in 10 seconds, and receive museum-grade framed prints, gallery canvas, 350 GSM heavyweight hoodies, or instant 4K print files.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#studio" class="btn btn-accent">Try Your Pet Photo (Free) →</a>
+            <a href="#pricing" class="btn btn-outline">View Formats &amp; Pricing</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item"><span class="trust-dot"></span><span>Free 24h proof before printing</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Local US / EU / UK printing (3–5 days)</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Secure PayPal &amp; Card checkout</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame-card">
+            <img src="./assets/hero-magazine-frame.jpg" alt="PAW ÉDITION — Framed luxury magazine cover portrait of a Golden Retriever" />
+            <div class="hero-floating-badge">
+              <div>
+                <div class="badge-rating-stars">★★★★★</div>
+                <div class="badge-rating-text">
+                  <strong>4.9/5 from Pet Parents</strong>
+                  <span>100% custom made • Free revisions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof Strip -->
+    <section class="proof-strip">
+      <div class="container proof-grid">
+        <div class="proof-stat">
+          <strong>24h</strong>
+          <span>First digital proof ready</span>
+        </div>
+        <div class="proof-stat">
+          <strong>250 GSM</strong>
+          <span>Archival cotton gallery paper</span>
+        </div>
+        <div class="proof-stat">
+          <strong>3–5 Days</strong>
+          <span>Local print &amp; tracked delivery</span>
+        </div>
+        <div class="proof-stat">
+          <strong>$19</strong>
+          <span>Starting at 4K Digital Edition</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE PET STUDIO -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">LIVE COVER STUDIO</span>
+          <h2 class="section-title serif">Preview your pet on the cover — in 10 seconds</h2>
+          <p class="section-lead">
+            Upload a photo straight from your camera roll (it stays privately on your device), type their name, and pick an editorial finish. Every real order is hand-retouched in 4K and sent for your approval before printing.
+          </p>
+        </div>
+
+        <div class="studio-shell">
+          <!-- Left: Live Canvas Stage -->
+          <div class="studio-preview-col">
+            <div class="canvas-stage">
+              <canvas id="petPreviewCanvas" width="900" height="1200" aria-label="Live magazine cover preview canvas"></canvas>
+            </div>
+            <p class="preview-note">
+              * Instant browser preview. For real orders, our studio removes clutter, elevates studio lighting, and prepares a razor-sharp 300 DPI print master.
+            </p>
+          </div>
+
+          <!-- Right: Interactive Controls -->
+          <div class="studio-controls-col">
+            <!-- Step 1: Upload Photo -->
+            <div class="control-group">
+              <label class="control-label">
+                <span>Upload your dog or cat photo</span>
+                <span class="step-badge">1 / 4</span>
+              </label>
+
+              <label class="upload-dropzone" id="uploadDropzone" for="petPhotoInput">
+                <input type="file" id="petPhotoInput" accept="image/*" hidden />
+                <span class="upload-icon">📸</span>
+                <span class="upload-title">Tap to upload a phone photo or drag &amp; drop</span>
+                <span class="upload-sub">Any clear daylight snapshot works — no pro camera required</span>
+              </label>
+
+              <div class="demo-pets-row">
+                <span class="demo-pets-label">Or try a preset:</span>
+                <button type="button" class="demo-chip active" data-demo="golden">Golden (Luna)</button>
+                <button type="button" class="demo-chip" data-demo="cat">British Cat (Oliver)</button>
+                <button type="button" class="demo-chip" data-demo="frenchie">Frenchie (Max)</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Pet Name & Headline -->
+            <div class="control-group">
+              <label class="control-label">
+                <span>Pet name &amp; custom cover headline</span>
+                <span class="step-badge">2 / 4</span>
+              </label>
+              <div class="input-row-2">
+                <input type="text" id="petNameInput" class="text-input" maxlength="20" value="LUNA" placeholder="Pet name (e.g. Luna)" />
+                <input type="text" id="petSubtitleInput" class="text-input" maxlength="34" value="MOST SPOILED IN TOWN" placeholder="Custom cover headline" />
+              </div>
+            </div>
+
+            <!-- Step 3: Edition Style -->
+            <div class="control-group">
+              <label class="control-label">
+                <span>Preview on product</span>
+                <span class="step-badge">3 / 4</span>
+              </label>
+              <div class="pill-selector" id="productModeSelector" style="margin-bottom:12px;">
+                <button type="button" class="pill-btn active" data-product-mode="framed">
+                  <span>Framed Print</span>
+                  <small>12×16" • $69</small>
+                </button>
+                <button type="button" class="pill-btn" data-product-mode="hoodie">
+                  <span>Boxy Hoodie</span>
+                  <small>350 GSM • $78</small>
+                </button>
+                <button type="button" class="pill-btn" data-product-mode="canvas">
+                  <span>Gallery Canvas</span>
+                  <small>16×20" • $84</small>
+                </button>
+              </div>
+              <label class="control-label" style="margin-top:6px;">
+                <span>Select artwork style</span>
+              </label>
+              <div class="pill-selector" id="styleSelector">
+                <button type="button" class="pill-btn active" data-style="magazine">
+                  <span>Magazine Cover</span>
+                  <small>Vogue / Editorial</small>
+                </button>
+                <button type="button" class="pill-btn" data-style="royal">
+                  <span>Royal Oil</span>
+                  <small>Renaissance Luxury</small>
+                </button>
+                <button type="button" class="pill-btn" data-style="minimal">
+                  <span>Nordic Gallery</span>
+                  <small>Clean Minimalist</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Frame Finish -->
+            <div class="control-group" id="studioFrameGroup">
+              <label class="control-label">
+                <span>Preview frame finish</span>
+                <span class="step-badge">4 / 4</span>
+              </label>
+              <div class="swatch-row" id="frameSelector">
+                <button type="button" class="swatch-btn active" data-frame="oak">
+                  <span class="swatch-dot" style="background:#C8A679;"></span>
+                  <span>Natural Oak</span>
+                </button>
+                <button type="button" class="swatch-btn" data-frame="black">
+                  <span class="swatch-dot" style="background:#181817;"></span>
+                  <span>Matte Black</span>
+                </button>
+                <button type="button" class="swatch-btn" data-frame="brass">
+                  <span class="swatch-dot" style="background:#B78E4E;"></span>
+                  <span>Brushed Brass</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Studio Action CTA -->
+            <div class="studio-cta-box">
+              <div class="studio-cta-actions">
+                <button type="button" class="btn btn-accent" id="studioOrderBtn">
+                  Order This Custom Edition →
+                </button>
+                <button type="button" class="btn btn-outline" id="downloadPreviewBtn">
+                  Save Preview
+                </button>
+              </div>
+              <small style="color:var(--muted);font-size:0.78rem;">
+                ✓ Nothing is ever printed until you approve your final artwork proof!
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Signature Styles Showcase -->
+    <section class="section section-warm" id="styles">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">THE COLLECTION</span>
+          <h2 class="section-title serif">3 signature styles every guest asks about</h2>
+          <p class="section-lead">Tailored individually to your pet’s expression, coat texture, and personality — never a cheap one-click app filter.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <span class="showcase-tag">Most Popular</span>
+              <img src="./assets/hero-magazine-frame.jpg" alt="Editorial Magazine Cover pet portrait" />
+            </div>
+            <div class="showcase-body">
+              <h3 class="serif">Editorial Magazine Cover</h3>
+              <p>High-fashion serif masthead, playful custom headlines written about your pet, and flattering studio lighting.</p>
+              <button type="button" class="btn btn-outline btn-sm select-style-jump" data-style="magazine">Try this style</button>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <span class="showcase-tag">Gift Favorite</span>
+              <img src="./assets/style-royal-cat.jpg" alt="Royal Renaissance Oil cat portrait" />
+            </div>
+            <div class="showcase-body">
+              <h3 class="serif">Royal Renaissance Oil</h3>
+              <p>Painterly museum brushwork, velvet royal cape, and brushed brass elegance — timeless humor meets luxury decor.</p>
+              <button type="button" class="btn btn-outline btn-sm select-style-jump" data-style="royal">Try this style</button>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <span class="showcase-tag">New 2026</span>
+              <img src="./assets/product-hoodie.jpg" alt="Heavyweight boxy streetwear hoodie with French Bulldog editorial print" />
+            </div>
+            <div class="showcase-body">
+              <h3 class="serif">Streetwear &amp; Nordic Gallery</h3>
+              <p>Crisp monochrome editorial artwork printed on 350 GSM heavyweight boxy hoodies or minimalist matted wall prints.</p>
+              <button type="button" class="btn btn-outline btn-sm select-style-jump" data-style="minimal" data-product-mode="hoodie">Try on Hoodie</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After & How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="transformation-box">
+          <div class="transformation-media">
+            <img src="./assets/before-after-showcase.jpg" alt="Before and after: candid iPhone dog photo transformed into a framed magazine cover" />
+          </div>
+          <div class="transformation-copy">
+            <span class="section-kicker" style="color:#E7C996;">HOW IT WORKS</span>
+            <h2 class="serif">From couch snapshot to gallery piece in 3 steps</h2>
+            <p>No studio session needed. Even that adorable photo from yesterday’s walk is enough for our artists.</p>
+
+            <div class="steps-mini">
+              <div class="step-mini-row">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Pick your format &amp; upload a photo</strong>
+                  <span>Choose Framed Print, Canvas, Heavyweight Hoodie, or 4K Digital and attach 1 clear phone photo at checkout.</span>
+                </div>
+              </div>
+              <div class="step-mini-row">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Approve your custom proof in 24h</strong>
+                  <span>Want a different headline or color tweak? Revisions are free until you love every pixel.</span>
+                </div>
+              </div>
+              <div class="step-mini-row">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Local printing &amp; fast tracked delivery</strong>
+                  <span>Once approved, digital editions arrive immediately and physical orders print locally near you in 3–5 business days.</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#pricing" class="btn btn-accent">Choose Your Edition →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Formats -->
+    <section class="section section-white" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">FORMATS &amp; PRICING</span>
+          <h2 class="section-title serif">Pick how you want to immortalize your icon</h2>
+          <p class="section-lead">Includes bespoke editorial retouching and full proof approval before production. Zero risk.</p>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid">
+          <!-- Rendered dynamically from PAW_STORE_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-warm" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">HAPPY PET PARENTS</span>
+          <h2 class="section-title serif">The gift that makes everyone pull out their phone</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              “Ordered a framed magazine cover of our Cavapoo for my partner’s birthday — instant tears and laughter. Every guest who walks into our apartment asks which gallery we bought it from.”
+            </p>
+            <div class="review-author">
+              <strong>Hannah M. • Austin, TX</strong>
+              <span class="verified-pill">✓ Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              “Loved getting the digital proof in under 24 hours and tweaking the cover headline until it sounded just like our dog. The natural oak frame arrived in 4 days packed like fine art.”
+            </p>
+            <div class="review-author">
+              <strong>Daniel R. • London, UK</strong>
+              <span class="verified-pill">✓ Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              “Started with the $19 digital file because I wasn’t sure — the second I saw my cat in the Royal Oil style I immediately ordered a gallery canvas and the boxy hoodie too!”
+            </p>
+            <div class="review-author">
+              <strong>Chloe S. • Brooklyn, NY</strong>
+              <span class="verified-pill">✓ Verified Buyer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title serif">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger">
+              <span>What kind of photo do I need to upload?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content" style="max-height:220px;">
+              <div class="faq-content-inner">
+                Any clear iPhone or Android photo taken in good daylight (ideally at eye level) works great. We clean the background, elevate studio lighting, and upscale to crisp 300 DPI print quality. If a photo won’t look sharp, we’ll email you right away to swap it.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Do I get to see the artwork before you print it?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                Always! Within 24 hours we email your custom proof for approval. You can request free headline, color, or framing tweaks — we only send it to print once you say “love it!”.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>How fast is shipping worldwide?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                Digital 4K editions arrive by email within 24 hours. Framed prints, canvases, and hoodies are printed at the fulfillment studio closest to your address (US, UK, EU, Canada, Australia) and typically arrive in 3–5 business days after proof approval.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Can I include 2 pets on the same cover?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                Yes! Simply tick the “Add a 2nd Pet” option at checkout — even if they weren’t photographed in the same frame, our studio composes them together naturally on one cover.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">PAW ÉDITION</div>
+          <p style="max-width:340px;font-size:0.86rem;">
+            Bespoke editorial pet portraits &amp; luxury gallery prints. Thoughtful design, local archival printing, and endless love for four-legged icons.
+          </p>
+        </div>
+        <div style="font-size:0.86rem;display:flex;flex-direction:column;gap:8px;">
+          <strong style="color:#FAF8F4;">Quick Links</strong>
+          <a href="#studio">Live Studio</a>
+          <a href="#styles">Styles</a>
+          <a href="#pricing">Formats &amp; Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div style="font-size:0.86rem;display:flex;flex-direction:column;gap:8px;">
+          <strong style="color:#FAF8F4;">Customer Care</strong>
+          <span id="footerDeliveryText">Free digital proof in 24h • Local printing worldwide</span>
+          <a href="mailto:ariellevi108@gmail.com" id="footerSupportEmail">ariellevi108@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PAW ÉDITION. All rights reserved.</span>
+        <span>Secure Checkout • PayPal / Major Credit &amp; Debit Cards</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-sticky-meta">
+      <span>From $19 (4K Digital)</span>
+      <strong>Custom Pet Magazine Cover</strong>
+    </div>
+    <a href="#studio" class="btn btn-accent btn-sm">Try Free →</a>
+  </div>
+
+  <!-- Order & Checkout Modal (Netlify Forms Enabled — Zero Backend Needed!) -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+
+      <!-- Step A: Order Details Form -->
+      <div id="checkoutFormView">
+        <h3 class="modal-title serif" id="modalTitle">Complete Your Custom Order</h3>
+        <p class="modal-sub">Upload your pet’s photo &amp; details below — takes 30 seconds, then complete secure payment.</p>
+
+        <div class="checkout-summary-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="summaryProductImg" src="./assets/hero-magazine-frame.jpg" alt="Selected product preview" class="checkout-summary-thumb" />
+            <div>
+              <strong id="summaryProductName">Framed Gallery Print (12×16")</strong>
+              <div style="font-size:0.8rem;color:var(--muted);" id="summaryMeta">Style: Magazine Cover • Pet: LUNA</div>
+            </div>
+          </div>
+          <strong id="summaryBasePrice" style="font-size:1.15rem;">$69</strong>
+        </div>
+
+        <form id="orderForm" name="paw-edition-orders" method="POST" enctype="multipart/form-data" class="form-grid">
+          <input type="hidden" name="_subject" id="hiddenMailSubject" value="New PAW ÉDITION Order!" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="order_id" id="hiddenOrderId" />
+          <input type="hidden" name="selected_style" id="hiddenStyle" />
+          <input type="hidden" name="pet_name" id="hiddenPetName" />
+          <input type="hidden" name="cover_headline" id="hiddenSubtitle" />
+          <input type="hidden" name="selected_upsells" id="hiddenUpsells" />
+          <input type="hidden" name="order_total_usd" id="hiddenTotal" />
+
+          <div>
+            <label class="field-label" for="modalProductSelect">Selected Format</label>
+            <select id="modalProductSelect" name="product_format" class="text-input"></select>
+          </div>
+
+          <div id="frameOptionField">
+            <label class="field-label" for="modalFrameSelect">Frame Finish</label>
+            <select id="modalFrameSelect" name="frame_finish" class="text-input">
+              <option value="Natural Oak">Natural Oak</option>
+              <option value="Matte Black">Matte Black</option>
+              <option value="Brushed Brass">Brushed Brass</option>
+            </select>
+          </div>
+
+          <div id="hoodieSizeField" style="display:none;">
+            <label class="field-label" for="modalSizeSelect">Hoodie Size (Unisex Oversized)</label>
+            <select id="modalSizeSelect" name="hoodie_size" class="text-input">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </div>
+
+          <!-- Smart Upsells -->
+          <div>
+            <label class="field-label">Popular Upgrades (Optional):</label>
+            <div class="upsell-list" id="upsellList"></div>
+          </div>
+
+          <!-- Pet Photo Upload directly inside checkout -->
+          <div>
+            <label class="field-label" for="checkoutPhotoFile">Attach Your Pet Photo (for our artist) *</label>
+            <input type="file" id="checkoutPhotoFile" name="attachment" accept="image/png, image/jpeg, image/webp" class="text-input" />
+            <small id="checkoutPhotoHint" style="font-size:0.76rem;color:var(--muted);display:block;margin-top:4px;">
+              You can upload your high-res photo now or reply to your confirmation email.
+            </small>
+          </div>
+
+          <div class="input-row-2">
+            <div>
+              <label class="field-label" for="custName">Full Name *</label>
+              <input type="text" id="custName" name="customer_name" class="text-input" required placeholder="e.g. Alex Morgan" />
+            </div>
+            <div>
+              <label class="field-label" for="custEmail">Email (for your 24h proof) *</label>
+              <input type="email" id="custEmail" name="customer_email" class="text-input" required placeholder="alex@email.com" />
+            </div>
+          </div>
+
+          <div id="shippingAddressWrap">
+            <label class="field-label" for="custAddress">Full Shipping Address (Street, City, State/Country, Zip) *</label>
+            <input type="text" id="custAddress" name="shipping_address" class="text-input" placeholder="123 Main St, Austin, TX 78701, USA" />
+          </div>
+
+          <div>
+            <label class="field-label" for="custNotes">Special Notes (custom cover lines, gift date, etc.)</label>
+            <input type="text" id="custNotes" name="customer_notes" class="text-input" placeholder="e.g. Birthday gift — make headline fun!" />
+          </div>
+
+          <div class="total-bar">
+            <span>Order Total:</span>
+            <span class="total-amount" id="modalTotalPrice">$69</span>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-full" id="submitOrderBtn">
+            Continue to Secure Payment →
+          </button>
+        </form>
+      </div>
+
+      <!-- Step B: Order Created + PayPal / Email Confirmation -->
+      <div id="checkoutSuccessView" class="order-success-box" style="display:none;">
+        <div class="success-check">✓</div>
+        <h3 class="modal-title serif">Order Saved — Final Step!</h3>
+        <div class="order-code-pill" id="orderCodeDisplay">Order #PE-1042 • Total $69</div>
+        <p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:14px;" id="successDesc">
+          Complete your secure payment below and our artists will send your first custom proof to your email within 24 hours.
+        </p>
+
+        <div class="payment-actions-stack">
+          <a href="#" target="_blank" rel="noopener" id="directPayBtn" class="btn btn-accent btn-full" style="display:none;">
+            Pay Securely with PayPal ($69) →
+          </a>
+          <a href="#" id="emailOrderBtn" class="btn btn-primary btn-full">
+            Send Pet Photo via Email →
+          </a>
+          <button type="button" class="btn btn-outline btn-full" id="backToStoreBtn">
+            Back to Store
+          </button>
+        </div>
+
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:14px;" id="paymentNoteDisplay"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./store-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
